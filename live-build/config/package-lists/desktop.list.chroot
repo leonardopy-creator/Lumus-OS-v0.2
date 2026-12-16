@@ -19,8 +19,6 @@ grub-efi-amd64
 grub-efi-amd64-signed
 shim-signed
 efibootmgr
-systemd-boot
-systemd-boot-efi
 
 # Filesystem tools
 btrfs-progs
@@ -254,16 +252,16 @@ kmag
 # Documentation
 kde-help-center
 
-# Localization (pt-PT, pt-BR, en)
+# Localization (pt-PT, pt-BR, en) - use language-pack-* instead of kde-l10n-*
 language-pack-pt
 language-pack-pt-base
 language-pack-en
 language-pack-en-base
 language-pack-gnome-pt
 language-pack-gnome-en
-kde-l10n-pt
-kde-l10n-ptbr
-kde-l10n-engb
+# kde-l10n-pt (not in Trixie)
+# kde-l10n-ptbr (not in Trixie)
+# kde-l10n-engb (not in Trixie)
 
 # Firmware (linux-firmware already above, these are extras)
 firmware-linux

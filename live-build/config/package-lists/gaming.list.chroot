@@ -101,21 +101,13 @@ python3-xdg
 python3-keyring
 python3-secretstorage
 
-# RetroArch (emulation)
+# RetroArch (emulation) - only core packages available in Trixie
 retroarch
 retroarch-assets
 libretro-core-info
-libretro-beetle-psx
-libretro-beetle-psx-hw
-libretro-mgba
-libretro-mupen64plus-next
-libretro-nestopia
-libretro-snes9x
-libretro-genesis-plus-gx
-libretro-pcsx2
 
-# Steam Controller support
-steam-devices
+# Steam Controller support - use udev rules instead
+# steam-devices (not in Trixie)
 
 # Performance tools
 msr-tools
@@ -136,20 +128,20 @@ obs-plugins
 # Mumble (voice chat)
 mumble
 
-# Overclocking / monitoring
-corectrl
-nvtop
-radeontop
+# Overclocking / monitoring - only packages in Trixie
+# corectrl (not in Trixie)
+# nvtop (not in Trixie)
+# radeontop (not in Trixie)
 intel-gpu-tools
 
 # Benchmarking
 glmark2
 vulkaninfo
-vkmark
+# vkmark (not in Trixie)
 
-# Shader cache
-# fossilize - not in Trixie, built from source if needed
-# fossilize-replay - not in Trixie
+# Shader cache - built from source if needed
+# fossilize (not in Trixie)
+# fossilize-replay (not in Trixie)
 
 # Game porting tools
 dxvk-tools
@@ -160,7 +152,7 @@ glslang-tools
 
 # Container tools (for game servers)
 podman
-podman-compose
+# podman-compose (not in Trixie)
 containers-storage
 slirp4netns
 fuse-overlayfs
@@ -171,7 +163,7 @@ qemu-system-gui
 libvirt-daemon-system
 libvirt-clients
 bridge-utils
-virt-manager
+# virt-manager (not in Trixie)
 ovmf
 swtpm
 spice-client-glib-usb-acl-helper
