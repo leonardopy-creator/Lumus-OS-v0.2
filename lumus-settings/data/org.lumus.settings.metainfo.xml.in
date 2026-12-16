@@ -1,0 +1,54 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <component type="desktop-application">
+   <id>org.lumus.settings</id>
+   <metadata_license>CC0-1.0</metadata_license>
+   <project_license>GPL-3.0-or-later</project_license>
+   <name>Lumus Settings</name>
+   <summary>System settings for Lumus OS</summary>
+   <description>
+     <p>Lumus Settings is the central configuration application for Lumus OS.</p>
+     <p>It provides a unified interface for:</p>
+     <ul>
+       <li>GPU driver management (NVIDIA, AMD, Intel)</li>
+       <li>Game Mode performance optimization</li>
+       <li>Btrfs snapshot management and rollback</li>
+       <li>Kernel selection and tuning</li>
+       <li>System and Flatpak updates</li>
+       <li>System information and diagnostics</li>
+     </ul>
+   </description>
+   <url type="homepage">https://github.com/lumus-os/lumus-os</url>
+   <url type="bugtracker">https://github.com/lumus-os/lumus-os/issues</url>
+   <url type="help">https://github.com/lumus-os/lumus-os/wiki</url>
+   <url type="donate">https://github.com/sponsors/lumus-os</url>
+   <screenshots>
+     <screenshot type="default">
+       <image>https://raw.githubusercontent.com/lumus-os/lumus-os/main/docs/screenshots/settings-main.png</image>
+       <caption>Main settings window</caption>
+     </screenshot>
+     <screenshot>
+       <image>https://raw.githubusercontent.com/lumus-os/lumus-os/main/docs/screenshots/settings-drivers.png</image>
+       <caption>GPU Drivers page</caption>
+     </screenshot>
+   </screenshots>
+   <releases>
+     <release version="1.0.0" date="2026-12-16">
+       <description>Initial release for Lumus OS 1.0 (lumen)</description>
+     </release>
+   </releases>
+   <provides>
+     <binary>lumus-settings</binary>
+   </provides>
+   <keywords>
+     <keyword>settings</keyword>
+     <keyword>system</keyword>
+     <keyword>gaming</keyword>
+     <keyword>drivers</keyword>
+     <keyword>kernel</keyword>
+     <keyword>snapshots</keyword>
+   </keywords>
+   <categories>
+     <category>Settings</category>
+     <category>System</category>
+   </categories>
+ </component>

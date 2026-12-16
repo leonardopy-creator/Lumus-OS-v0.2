@@ -1,0 +1,59 @@
+ Source: lumus-settings
+ Section: utils
+ Priority: optional
+ Maintainer: Lumus OS Team <team@lumus-os.org>
+ Build-Depends: debhelper-compat (= 13),
+  cmake (>= 3.22),
+  extra-cmake-modules (>= 6.0),
+  qt6-base-dev (>= 6.6),
+  qt6-declarative-dev (>= 6.6),
+  qt6-quickcontrols2-dev (>= 6.6),
+  qt6-svg-dev (>= 6.6),
+  libkf6kirigami2-dev (>= 6.0),
+  libkf6config-dev (>= 6.0),
+  libkf6coreaddons-dev (>= 6.0),
+  libkf6i18n-dev (>= 6.0),
+  libkf6dbusaddons-dev (>= 6.0),
+  libkf6package-dev (>= 6.0),
+  libkf6service-dev (>= 6.0),
+  libkf6filemetadata-dev (>= 6.0),
+  libkf6solid-dev (>= 6.0),
+  libsystemd-dev,
+  pkg-config,
+  gettext
+ Standards-Version: 4.7.0
+ Homepage: https://github.com/lumus-os/lumus-os
+ Vcs-Git: https://github.com/lumus-os/lumus-os.git
+ Vcs-Browser: https://github.com/lumus-os/lumus-os
+ 
+ Package: lumus-settings
+ Architecture: amd64
+ Depends: ${misc:Depends}, ${shlibs:Depends},
+  qt6-base (>= 6.6),
+  qt6-declarative (>= 6.6),
+  qt6-quickcontrols2 (>= 6.6),
+  qt6-svg (>= 6.6),
+  libkf6kirigami2 (>= 6.0),
+  libkf6configcore (>= 6.0),
+  libkf6coreaddons (>= 6.0),
+  libkf6i18n (>= 6.0),
+  libkf6dbusaddons (>= 6.0),
+  libkf6package (>= 6.0),
+  libkf6service (>= 6.0),
+  libkf6filemetadata (>= 6.0),
+  libkf6solid (>= 6.0),
+  libsystemd0,
+  policykit-1,
+  snapper,
+  flatpak,
+  gamemode,
+  mangohud,
+  vkbasalt,
+  kernel-install,
+  bootctl
+ Recommends: nvidia-detect, intel-gpu-tools, amdgpu-fan
+ Description: Lumus OS System Settings
+  Central configuration application for Lumus OS, providing unified
+  management of GPU drivers, Game Mode performance optimization,
+  Btrfs snapshots, kernel selection, system updates, and system
+  information. Built with Qt6 and KDE Kirigami.

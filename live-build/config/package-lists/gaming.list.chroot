@@ -1,0 +1,223 @@
+ # Lumus OS - Gaming packages
+ # Steam (Flatpak - installed via post-install hook)
+ # Proton-GE, Heroic, Lutris, Bottles - Flatpak
+ 
+ # Vulkan / Graphics libraries
+ libvulkan1:i386
+ mesa-vulkan-drivers:i386
+ mesa-opencl-icd:i386
+ libgl1-mesa-dri:i386
+ libglx-mesa0:i386
+ libva2:i386
+ libvdpau1:i386
+ 
+ # 32-bit libraries for Steam/Proton
+ libc6:i386
+ libstdc++6:i386
+ libgcc-s1:i386
+ libx11-6:i386
+ libxext6:i386
+ libxfixes3:i386
+ libxi6:i386
+ libxrandr2:i386
+ libxrender1:i386
+ libxxf86vm1:i386
+ libxcb1:i386
+ libxkbcommon0:i386
+ libwayland-client0:i386
+ libwayland-server0:i386
+ libdrm2:i386
+ libglvnd0:i386
+ libegl1:i386
+ libgbm1:i386
+ 
+ # Audio 32-bit
+ libpulse0:i386
+ libasound2:i386
+ libpipewire-0.3-0:i386
+ libwireplumber-0.3-0:i386
+ 
+ # Vulkan ICD loaders 32-bit
+ libvulkan1:i386
+ vulkan-icd-loader:i386
+ 
+ # DXVK / VKD3D dependencies
+ libdxvk0:i386
+ libvkd3d1:i386
+ libvkd3d-shader1:i386
+ libvkd3d-utils1:i386
+ 
+ # Wine dependencies (for Bottles/Lutris)
+ wine64
+ wine32:i386
+ libwine:i386
+ libwine-common
+ fonts-wine
+ 
+ # Game controller support
+ libevdev2:i386
+ libudev1:i386
+ libsdl2-2.0-0:i386
+ libsdl2-image-2.0-0:i386
+ libsdl2-mixer-2.0-0:i386
+ libsdl2-ttf-2.0-0:i386
+ 
+ # GameMode
+ gamemode
+ libgamemode0
+ libgamemode0:i386
+ gamemoded
+ 
+ # MangoHud (overlay)
+ mangohud
+ mangohud:i386
+ 
+ # vkBasalt (post-processing)
+ vkbasalt
+ vkbasalt:i386
+ 
+ # ReShade (via Wine)
+ # ReShade is installed per-game
+ 
+ # Proton dependencies
+ python3
+ python3-distutils
+ python3-venv
+ python3-pip
+ 
+ # Steam Runtime dependencies
+ libcurl4:i386
+ libssl3:i386
+ libldap-2.5-0:i386
+ libgssapi-krb5-2:i386
+ libkrb5-3:i386
+ libk5crypto3:i386
+ libcom-err2:i386
+ libkrb5support0:i386
+ 
+ # Heroic Games Launcher dependencies (Flatpak)
+ # Lutris dependencies
+ lutris
+ python3-yaml
+ python3-gobject
+ python3-dbus
+ python3-requests
+ python3-packaging
+ python3-appdirs
+ python3-psutil
+ python3-regex
+ python3-xdg
+ python3-keyring
+ python3-secretstorage
+ 
+ # Bottles dependencies (Flatpak)
+ # Bottles is Flatpak
+ 
+ # RetroArch (emulation)
+ retroarch
+ retroarch-assets
+ retroarch-autoconfig-udev
+ libretro-*
+ 
+ # Steam Controller support
+ steam-devices
+ steam-controller
+ 
+ # Performance tools
+ cpupower
+ msr-tools
+ stress-ng
+ perf
+ 
+ # Kernel headers for DKMS (NVIDIA)
+ linux-headers-amd64
+ dkms
+ build-essential
+ 
+ # NVIDIA DKMS (installed on target via hook)
+ nvidia-dkms
+ nvidia-driver
+ nvidia-settings
+ nvidia-xconfig
+ nvidia-modprobe
+ nvidia-persistenced
+ nvidia-cuda-toolkit
+ nvidia-cuda-dev
+ 
+ # AMD ROCm (compute)
+ rocm-dev
+ rocm-libs
+ hip-dev
+ hip-runtime-amd
+ 
+ # Intel oneAPI (compute)
+ intel-oneapi-runtime
+ intel-oneapi-dev
+ 
+ # OBS Studio (streaming)
+ obs-studio
+ obs-plugins
+ 
+ # Discord (Flatpak preferred)
+ # TeamSpeak (Flatpak)
+ # Mumble
+ mumble
+ 
+ # Game launchers (Flatpak)
+ # Heroic Games Launcher
+ # Lutris
+ # Bottles
+ # Steam
+ # itch.io
+ 
+ # Anti-cheat support (kernel modules)
+ # Easy Anti-Cheat: requires kernel 5.15+ with CONFIG_SECURITY_LOCKDOWN_LSM
+ # BattlEye: requires kernel 5.10+ with specific patches
+ # Both work with Wine/Proton on newer kernels
+ 
+ # Overclocking / monitoring
+ corectrl
+ amdgpu-fan
+ nvtop
+ radeontop
+ intel-gpu-tools
+ 
+ # Benchmarking
+ glmark2
+ vulkaninfo
+ vkmark
+ unigine-heaven
+ unigine-valley
+ unigine-superposition
+ 
+ # Shader cache
+ fossilize
+ fossilize-replay
+ 
+ # Game porting tools
+ dxvk-tools
+ vkd3d-tools
+ spirv-tools
+ spirv-cross
+ glslang-tools
+ 
+ # Container tools (for game servers)
+ podman
+ podman-compose
+ containers-storage
+ slirp4netns
+ fuse-overlayfs
+ 
+ # Virtualization (for Windows VMs with GPU passthrough)
+ qemu-system-x86
+ qemu-system-gui
+ libvirt-daemon-system
+ libvirt-clients
+ bridge-utils
+ virt-manager
+ ovmf
+ swtpm
+ spice-client-glib-usb-acl-helper
+ 
+ # Looking Glass (low-latency VM display)
+ # Built from source - not in Debian repos yet

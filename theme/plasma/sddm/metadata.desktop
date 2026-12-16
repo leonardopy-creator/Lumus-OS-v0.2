@@ -1,0 +1,12 @@
+ [Desktop Entry]
+ Type=Service
+ ServiceTypes=SDDM/Theme
+ X-KDE-PluginInfo-Author=Lumus OS Team
+ X-KDE-PluginInfo-Email=team@lumus-os.org
+ X-KDE-PluginInfo-Name=Lumus
+ X-KDE-PluginInfo-Version=1.0
+ X-KDE-PluginInfo-Website=https://github.com/lumus-os/lumus-os
+ X-KDE-PluginInfo-License=CC-BY-4.0
+ X-KDE-PluginInfo-EnabledByDefault=true
+ Name=Lumus
+ Comment=Lumus OS login screen - Minimal, clean, cobalt on obsidian

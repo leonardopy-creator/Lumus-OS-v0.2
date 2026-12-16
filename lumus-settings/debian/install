@@ -1,0 +1,8 @@
+ # Install files for lumus-settings package
+ build/lumus-settings usr/bin/
+ data/lumus-settings.desktop usr/share/applications/
+ data/org.lumus.settings.metainfo.xml usr/share/metainfo/
+ assets/lumus-icon.svg usr/share/icons/hicolor/scalable/apps/org.lumus.settings.svg
+ assets/logo.svg usr/share/icons/hicolor/scalable/apps/org.lumus.settings.logo.svg
+ data/org.lumus.settings.service usr/share/dbus-1/services/
+ data/org.lumus.settings.policy usr/share/polkit-1/actions/

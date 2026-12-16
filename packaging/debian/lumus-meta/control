@@ -1,0 +1,99 @@
+ Source: lumus-meta
+ Section: metapackages
+ Priority: optional
+ Maintainer: Lumus OS Team <team@lumus-os.org>
+ Build-Depends: debhelper-compat (= 13), equivs
+ Standards-Version: 4.7.0
+ Homepage: https://github.com/lumus-os/lumus-os
+ Vcs-Git: https://github.com/lumus-os/lumus-os.git
+ Vcs-Browser: https://github.com/lumus-os/lumus-os
+ 
+ Package: lumus-meta
+ Architecture: all
+ Depends: ${misc:Depends}
+ Description: Lumus OS Metapackage
+  Meta-package that installs all Lumus OS core components.
+  This package depends on the essential packages for a Lumus OS installation.
+ 
+ Package: task-lumus-desktop
+ Architecture: all
+ Depends: ${misc:Depends},
+  plasma-desktop,
+  plasma-workspace,
+  plasma-pa,
+  plasma-nm,
+  plasma-browser-integration,
+  plasma-firewall,
+  plasma-systemmonitor,
+  kde-cli-tools,
+  kwin,
+  kscreen,
+  powerdevil,
+  systemsettings,
+  dolphin,
+  konsole,
+  kate,
+  gwenview,
+  spectacle,
+  okular,
+  ark,
+  kcalc,
+  firefox-esr,
+  flatpak,
+  xdg-desktop-portal-kde,
+  xdg-desktop-portal-gtk,
+  sddm,
+  breeze,
+  breeze-gtk-theme,
+  breeze-icon-theme,
+  fonts-inter,
+  fonts-jetbrains-mono,
+  lumus-theme
+ Description: Lumus OS Desktop Environment
+  Metapackage for the Lumus OS desktop environment (KDE Plasma 6).
+ 
+ Package: task-lumus-gaming
+ Architecture: all
+ Depends: ${misc:Depends},
+  task-lumus-desktop,
+  mesa-vulkan-drivers,
+  mesa-opencl-icd,
+  libvulkan1,
+  vulkan-tools,
+  vulkan-validationlayers,
+  gamemode,
+  mangohud,
+  vkbasalt,
+  lutris,
+  steam-devices,
+  steam-controller,
+  nvidia-detect,
+  dkms,
+  linux-headers-amd64,
+  flatpak,
+  retroarch
+ Recommends: nvidia-dkms, nvidia-driver, nvidia-settings,
+  intel-media-va-driver, intel-gpu-tools,
+  firmware-amd-graphics, amdgpu-fan,
+  corectrl, nvtop, radeontop
+ Description: Lumus OS Gaming Stack
+  Metapackage for gaming on Lumus OS.
+  Includes Vulkan drivers, GameMode, MangoHud, vkBasalt,
+  Lutris, Steam controller support, and GPU utilities.
+ 
+ Package: task-lumus-handheld
+ Architecture: all
+ Depends: ${misc:Depends},
+  task-lumus-gaming,
+  plasma-mobile,
+  plasma-nano,
+  maliit-keyboard,
+  maliit-framework,
+  qtvirtualkeyboard,
+  power-profiles-daemon,
+  tlp,
+  thermald,
+  iio-sensor-proxy,
+  hid-sensor-hub
+ Description: Lumus OS Handheld/Steam Deck-like
+  Metapackage for handheld devices with touchscreen and gamepad controls.

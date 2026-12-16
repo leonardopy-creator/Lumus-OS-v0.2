@@ -1,0 +1,12 @@
+ lumus-settings (1.0.0-1) trixie; urgency=medium
+ 
+   * Initial release for Lumus OS 1.0 (lumen)
+   * GPU driver management (NVIDIA, AMD, Intel)
+   * Game Mode performance optimization
+   * Btrfs snapshot management with rollback
+   * Kernel management and tuning
+   * System and Flatpak updates
+   * System information and diagnostics
+   * Built with Qt6 and KDE Kirigami 2.20
+ 
+  -- Lumus OS Team <team@lumus-os.org>  Mon, 16 Dec 2026 00:00:00 +0000

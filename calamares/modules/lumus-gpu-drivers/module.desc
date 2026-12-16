@@ -1,0 +1,21 @@
+ ---
+ name: "lumus-gpu-drivers"
+ version: "1.0"
+ description: "Detects GPU hardware and installs appropriate drivers"
+ requires:
+   - "root"
+   - "network"
+ 
+ # Module settings (can be overridden in settings.conf)
+ settings:
+   autoDetect: true
+   installNvidia: true
+   installAmd: true
+   installIntel: true
+ 
+ # UI
+ ui:
+   showModule: true
+   title: "GPU Drivers"
+   description: "Detect and install graphics drivers for optimal gaming performance"
+   icon: "video-display"

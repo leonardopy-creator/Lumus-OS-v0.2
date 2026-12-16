@@ -1,0 +1,81 @@
+ # Lumus OS - I/O Scheduler and Device Rules
+ 
+ # NVMe - use kyber (low latency, multi-queue)
+ ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="kyber"
+ 
+ # SSD (SATA) - use mq-deadline
+ ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+ 
+ # HDD - use bfq (fairness for rotational)
+ ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+ 
+ # Virtual block devices - use none (passthrough)
+ ACTION=="add|change", KERNEL=="vd[a-z]", ATTR{queue/scheduler}="none"
+ ACTION=="add|change", KERNEL=="xvd[a-z]", ATTR{queue/scheduler}="none"
+ 
+ # Loop devices
+ ACTION=="add|change", KERNEL=="loop[0-9]*", ATTR{queue/scheduler}="none"
+ 
+ # ZRAM - no scheduler needed
+ ACTION=="add|change", KERNEL=="zram[0-9]*", ATTR{queue/scheduler}="none"
+ 
+ # Game controllers - set permissions for user access
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="054c", ATTRS{id/product}=="05c4", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="054c", ATTRS{id/product}=="09cc", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="028e", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="02d1", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="0b05", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="0b12", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="046d", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="0e6f", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="0f0d", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="1038", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="11ff", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="12bd", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="146b", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="1532", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="1bad", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="20d6", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="24c6", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="2516", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="2c22", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="2dc8", TAG+="uaccess"
+ SUBSYSTEM=="input", KERNEL=="event[0-9]*", ATTRS{id/vendor}=="3250", TAG+="uaccess"
+ 
+ # Steam Deck / Steam Controller
+ SUBSYSTEM=="hidraw", ATTRS{id/vendor}=="28de", TAG+="uaccess"
+ SUBSYSTEM=="hidraw", ATTRS{id/vendor}=="054c", TAG+="uaccess"
+ SUBSYSTEM=="hidraw", ATTRS{id/vendor}=="045e", TAG+="uaccess"
+ 
+ # Valve Steam Controller
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="1102", MODE="0666", TAG+="uaccess"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", ATTRS{idProduct}=="1142", MODE="0666", TAG+="uaccess"
+ 
+ # Disable autosuspend for gaming USB devices
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="054c", ATTR{power/control}="on"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="045e", ATTR{power/control}="on"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="046d", ATTR{power/control}="on"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="1532", ATTR{power/control}="on"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="1038", ATTR{power/control}="on"
+ SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", ATTR{power/control}="on"
+ 
+ # NVIDIA GPU - set power management
+ SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{power/control}="on"
+ 
+ # AMD GPU - set power management
+ SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{power/control}="on"
+ 
+ # Intel GPU - set power management
+ SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{class}=="0x030000", ATTR{power/control}="on"
+ SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{class}=="0x038000", ATTR{power/control}="on"
+ 
+ # Audio devices - disable power saving
+ SUBSYSTEM=="pci", ATTR{class}=="0x040300", ATTR{power/control}="on"
+ SUBSYSTEM=="pci", ATTR{class}=="0x040100", ATTR{power/control}="on"
+ 
+ # Network - disable power saving for ethernet/wifi
+ SUBSYSTEM=="net", KERNEL=="en*", ATTR{power/control}="on"
+ SUBSYSTEM=="net", KERNEL=="wl*", ATTR{power/control}="on"
+ 
+ # CPU - disable C-states for performance (optional, can be enabled via kernel cmdline)
+ # SUBSYSTEM=="cpu", ATTR{power/control}="on"

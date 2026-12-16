@@ -1,0 +1,76 @@
+ # Lumus OS - Custom kernel packages
+ # These are built from kernel/config-lumus and installed from Lumus repo
+ 
+ # The custom kernel packages will be installed from the Lumus repository
+ # which is added via the chroot hook
+ 
+ # Meta-package to pull in Lumus kernel
+ # linux-image-lumus
+ # linux-headers-lumus
+ 
+ # For now, use Debian kernel with Lumus config applied via hook
+ linux-image-6.11-amd64
+ linux-headers-6.11-amd64
+ 
+ # Kernel modules for hardware
+ linux-modules-6.11-amd64
+ linux-modules-extra-6.11-amd64
+ 
+ # DKMS for NVIDIA
+ dkms
+ 
+ # Kernel tools
+ linux-tools-6.11-amd64
+ linux-tools-common
+ linux-perf-6.11-amd64
+ linux-cloud-tools-6.11-amd64
+ linux-cloud-tools-common
+ 
+ # CPU microcode
+ amd64-microcode
+ intel-microcode
+ iucode-tool
+ 
+ # Boot tools
+ initramfs-tools
+ initramfs-tools-core
+ dracut
+ dracut-core
+ kernel-install
+ 
+ # Systemd-boot integration
+ systemd-boot
+ systemd-boot-efi
+ 
+ # Secure Boot
+ shim-signed
+ grub-efi-amd64-signed
+ mokutil
+ sbsigntool
+ efitools
+ 
+ # Firmware
+ linux-firmware
+ firmware-linux
+ firmware-linux-free
+ firmware-linux-nonfree
+ firmware-amd-graphics
+ firmware-misc-nonfree
+ firmware-intel-sound
+ firmware-realtek
+ firmware-atheros
+ firmware-brcm80211
+ firmware-iwlwifi
+ firmware-sof-signed
+ 
+ # ZRAM / ZSWAP configuration
+ zram-tools
+ zram-init
+ 
+ # sched-ext userspace (scx_rustland)
+ # Will be installed from Lumus repo or built from source
+ # scx-rustland
+ # scx-lavd
+ 
+ # Kernel tuning sysctls (applied via sysctl.d)
+ # See includes.chroot/etc/sysctl.d/99-lumus-gaming.conf

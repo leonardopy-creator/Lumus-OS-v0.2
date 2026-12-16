@@ -1,0 +1,81 @@
+ name: Publish Lumus Repository
+ 
+ on:
+   push:
+     branches: [main]
+     paths:
+       - 'packaging/**'
+       - 'kernel/output/*.deb'
+       - 'lumus-settings/**'
+   workflow_dispatch:
+ 
+ jobs:
+   publish:
+     runs-on: ubuntu-latest
+     permissions:
+       contents: read
+       packages: write
+       id-token: write
+     
+     steps:
+     - name: Checkout repository
+       uses: actions/checkout@v4
+       
+     - name: Download kernel artifacts
+       uses: actions/download-artifact@v4
+       with:
+         name: kernel-packages
+         path: kernel/output
+       
+     - name: Set up reprepro
+       run: |
+         sudo apt update && sudo apt install -y reprepro gnupg2
+         
+     - name: Configure GPG
+       run: |
+         echo "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --import --batch
+         echo "${{ secrets.GPG_PUBLIC_KEY }}" | gpg --import --batch
+         
+     - name: Create repository structure
+       run: |
+         mkdir -p /tmp/lumus-repo/conf
+         cat > /tmp/lumus-repo/conf/distributions <<'EOF'
+ Origin: Lumus OS
+ Label: Lumus OS Repository
+ Codename: trixie
+ Architectures: amd64 source
+ Components: main
+ Description: Lumus OS custom packages for Debian 13 (Trixie)
+ SignWith: ${{ secrets.GPG_KEY_ID }}
+ EOF
+         
+     - name: Add kernel packages
+       run: |
+         cd /tmp/lumus-repo
+         reprepro includedeb trixie ${{ github.workspace }}/kernel/output/*.deb
+         
+     - name: Add lumus-settings package
+       run: |
+         # Build lumus-settings package
+         cd ${{ github.workspace }}/lumus-settings
+         # Build deb package (simplified)
+         # dpkg-buildpackage -b -us -uc
+         # reprepro includedeb trixie ../lumus-settings_*.deb
+         echo "Building lumus-settings package..."
+         
+     - name: Sync to GitHub Pages / Package Repository
+       run: |
+         # Option 1: GitHub Pages (static repo)
+         # cp -r /tmp/lumus-repo ${{ github.workspace }}/repo-output
+         # 
+         # Option 2: GitHub Packages (apt)
+         # Use gha-apt-repository or similar
+         echo "Syncing repository..."
+         
+     - name: Publish to GitHub Packages
+       if: false  # Enable when configured
+       uses: actions/upload-artifact@v4
+       with:
+         name: lumus-repo
+         path: /tmp/lumus-repo
+         retention-days: 7

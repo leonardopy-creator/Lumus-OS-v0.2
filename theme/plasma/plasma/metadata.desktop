@@ -1,0 +1,25 @@
+ [Desktop Entry]
+ Type=Service
+ ServiceTypes=Plasma/Theme
+ X-KDE-PluginInfo-Author=Lumus OS Team
+ X-KDE-PluginInfo-Email=team@lumus-os.org
+ X-KDE-PluginInfo-Name=Lumus
+ X-KDE-PluginInfo-Version=1.0
+ X-KDE-PluginInfo-Website=https://github.com/lumus-os/lumus-os
+ X-KDE-PluginInfo-License=CC-BY-4.0
+ X-KDE-PluginInfo-EnabledByDefault=true
+ X-Plasma-API=6.0
+ Name=Lumus
+ Comment=Lumus OS official theme - Deep cobalt on obsidian
+ 
+ [X11]
+ # Window decorations
+ X-KDE-PluginInfo-AuroraeTheme=Lumus
+ 
+ [Colors]
+ # Use our color scheme
+ X-KDE-PluginInfo-ColorScheme=Lumus
+ 
+ [Wallpaper]
+ # Default wallpaper
+ X-KDE-PluginInfo-Wallpaper=lumus-wallpaper.jpg

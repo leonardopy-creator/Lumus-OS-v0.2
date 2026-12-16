@@ -1,0 +1,20 @@
+ @PACKAGE_INIT@
+ 
+ include(CMakeFindDependencyMacro)
+ 
+ find_dependency(Qt6 6.6 REQUIRED COMPONENTS Core Gui Quick QuickControls2 Svg DBus Network)
+ find_dependency(KF6 6.0 REQUIRED COMPONENTS Kirigami2 KConfig KCoreAddons KI18n KDBusAddons KPackage KService KFileMetaData Solid)
+ 
+ set(LumusSettings_VERSION @PROJECT_VERSION@)
+ 
+ # Import targets
+ if(TARGET Qt6::Core AND TARGET KF6::Kirigami2)
+     # Dependencies found
+ else()
+     message(FATAL_ERROR "Required dependencies not found")
+ endif()
+ 
+ # Provide version variables
+ set(LumusSettings_VERSION_MAJOR @PROJECT_VERSION_MAJOR@)
+ set(LumusSettings_VERSION_MINOR @PROJECT_VERSION_MINOR@)
+ set(LumusSettings_VERSION_PATCH @PROJECT_VERSION_PATCH@)

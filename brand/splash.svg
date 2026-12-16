@@ -1,0 +1,24 @@
+ <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" fill="none">
+   <!-- Lumus boot splash - 16:9 aspect ratio -->
+   <rect width="1920" height="1080" fill="#0D0F11"/>
+   <!-- Centered glyph -->
+   <g transform="translate(940, 380)">
+     <rect x="15" y="0" width="20" height="240" fill="#003B5C" rx="10"/>
+     <rect x="10" y="0" width="40" height="30" fill="#005A8D" rx="10"/>
+     <rect x="10" y="210" width="40" height="30" fill="#005A8D" rx="10"/>
+   </g>
+   <!-- Wordmark -->
+   <text x="960" y="720" font-family="Inter Variable, Inter, sans-serif" font-weight="600" font-size="72" letter-spacing="1.44" fill="#E8EBEF" text-anchor="middle">LUMUS</text>
+   <!-- Subtle loading indicator -->
+   <g transform="translate(960, 840)" opacity="0.6">
+     <circle cx="-24" cy="0" r="4" fill="#003B5C">
+       <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite" begin="0s"/>
+     </circle>
+     <circle cx="0" cy="0" r="4" fill="#003B5C">
+       <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite" begin="0.15s"/>
+     </circle>
+     <circle cx="24" cy="0" r="4" fill="#003B5C">
+       <animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite" begin="0.3s"/>
+     </circle>
+   </g>
+ </svg>

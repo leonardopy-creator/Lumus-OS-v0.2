@@ -1,0 +1,27 @@
+ # Build outputs
+ live-build/output/
+ live-build/*.log
+ kernel/*.deb
+ kernel/*.dsc
+ kernel/*.changes
+ kernel/*.buildinfo
+ packaging/*.deb
+ lumus-settings/build/
+ 
+ # IDE/Editor
+ .vscode/
+ .idea/
+ *.swp
+ *~
+ 
+ # OS
+ .DS_Store
+ Thumbs.db
+ 
+ # Temporary
+ *.tmp
+ *.bak
+ 
+ # VM test artifacts
+ scripts/*.qcow2
+ scripts/*.img

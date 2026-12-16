@@ -1,0 +1,11 @@
+ PRETTY_NAME="Lumus OS 1.0 (lumen)"
+ NAME="Lumus OS"
+ VERSION_ID="1.0"
+ VERSION="1.0 (lumen)"
+ VERSION_CODENAME=lumen
+ ID=lumus
+ ID_LIKE=debian
+ HOME_URL="https://github.com/lumus-os/lumus-os"
+ SUPPORT_URL="https://github.com/lumus-os/lumus-os/issues"
+ BUG_REPORT_URL="https://github.com/lumus-os/lumus-os/issues"
+ DEFAULT_HOSTNAME="lumus"

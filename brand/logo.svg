@@ -1,0 +1,6 @@
+ <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="none">
+   <!-- Lumus glyph: light slit in obsidian -->
+   <rect x="15" y="4" width="2" height="24" fill="#003B5C" rx="1"/>
+   <rect x="14" y="4" width="4" height="3" fill="#005A8D" rx="1"/>
+   <rect x="14" y="25" width="4" height="3" fill="#005A8D" rx="1"/>
+ </svg>

@@ -1,0 +1,83 @@
+ # Lumus OS GRUB Theme
+ # Minimal, clean, cobalt on obsidian
+ 
+ # Global properties
+ desktop-image: "background.png"
+ desktop-color: "0D0F11"
+ 
+ # Boot menu
+ + boot_menu {
+     left = 10%
+     top = 35%
+     width = 80%
+     height = 50%
+     item_color = "E8EBEF"
+     item_font = "Inter Regular 16"
+     item_height = 40
+     item_padding = 10
+     item_spacing = 8
+     selected_item_color = "E8EBEF"
+     selected_item_font = "Inter SemiBold 16"
+     selected_item_pixmap_style = "menu_selected_*.png"
+     icon_width = 24
+     icon_height = 24
+     item_icon_space = 12
+ }
+ 
+ # Progress bar (for timeout countdown)
+ + progress_bar {
+     id = "__timeout__"
+     left = 10%
+     top = 90%
+     width = 80%
+     height = 4
+     bg_color = "1F262B"
+     fg_color = "003B5C"
+     border_color = "1F262B"
+     text_color = "E8EBEF"
+     font = "Inter Regular 12"
+     text = "@TIMEOUT_NOTIFICATION_SHORT@"
+ }
+ 
+ # Logo
+ + image {
+     left = 50% - 64
+     top = 15%
+     width = 128
+     height = 128
+     file = "logo.png"
+ }
+ 
+ # Title text
+ + label {
+     left = 10%
+     top = 85%
+     width = 80%
+     height = 30
+     color = "6B7680"
+     font = "Inter Regular 12"
+     align = "center"
+     text = "Lumus OS 1.0 (lumen) — Based on Debian 13"
+ }
+ 
+ # Help text
+ + label {
+     left = 10%
+     top = 95%
+     width = 80%
+     height = 20
+     color = "6B7680"
+     font = "Inter Regular 10"
+     align = "center"
+     text = "Press 'e' to edit, 'c' for command line, 'Esc' to cancel"
+ }
+ 
+ # Hidden menu (fallback)
+ + terminal {
+     left = 5%
+     top = 50%
+     width = 90%
+     height = 40%
+     color = "E8EBEF"
+     font = "Inter Mono 12"
+ }

@@ -1,0 +1,12 @@
+ # Lumus OS GRUB configuration (fallback for non-systemd-boot)
+ GRUB_DEFAULT=0
+ GRUB_TIMEOUT=5
+ GRUB_DISTRIBUTOR="Lumus OS"
+ GRUB_CMDLINE_LINUX_DEFAULT="quiet splash systemd.show_status=0 rd.udev.log_level=3 nvme_load=YES zswap.enabled=1 zswap.compressor=zstd zswap.zpool=z3fold transparent_hugepage=madvise mitigations=off"
+ GRUB_CMDLINE_LINUX=""
+ GRUB_ENABLE_BLSCFG=true
+ GRUB_TERMINAL_OUTPUT="gfxterm"
+ GRUB_GFXMODE=1920x1080x32,auto
+ GRUB_GFXPAYLOAD_LINUX=keep
+ GRUB_DISABLE_OS_PROBER=false
+ GRUB_DISABLE_SUBMENU=y

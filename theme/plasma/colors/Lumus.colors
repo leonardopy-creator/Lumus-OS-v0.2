@@ -1,0 +1,132 @@
+ # Lumus OS Plasma Color Scheme
+ # Generated from brand/palette.json
+ # Install to ~/.local/share/color-schemes/Lumus.colors or /usr/share/color-schemes/
+ 
+ [ColorEffects:Disabled]
+ ColorAmount=0.3
+ ColorEffect=1
+ ContrastAmount=0.65
+ ContrastEffect=1
+ IntensityAmount=0.15
+ IntensityEffect=1
+ 
+ [ColorEffects:Inactive]
+ ColorAmount=0.1
+ ColorEffect=1
+ ContrastAmount=0.1
+ ContrastEffect=1
+ IntensityAmount=0.05
+ IntensityEffect=1
+ 
+ [Colors:Button]
+ BackgroundAlternate=22,26,29
+ BackgroundNormal=22,26,29
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=107,118,128
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:Complementary]
+ BackgroundAlternate=22,26,29
+ BackgroundNormal=13,15,17
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=107,118,128
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:Header]
+ BackgroundAlternate=22,26,29
+ BackgroundNormal=13,15,17
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=107,118,128
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:Selection]
+ BackgroundAlternate=0,59,92
+ BackgroundNormal=0,59,92
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=168,176,184
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:Tooltip]
+ BackgroundAlternate=22,26,29
+ BackgroundNormal=22,26,29
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=168,176,184
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:View]
+ BackgroundAlternate=13,15,17
+ BackgroundNormal=13,15,17
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=107,118,128
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [Colors:Window]
+ BackgroundAlternate=22,26,29
+ BackgroundNormal=13,15,17
+ DecorationFocus=0,90,141
+ DecorationHover=0,59,92
+ ForegroundActive=232,235,239
+ ForegroundInactive=107,118,128
+ ForegroundLink=0,123,181
+ ForegroundNegative=239,68,68
+ ForegroundNeutral=245,158,11
+ ForegroundNormal=232,235,239
+ ForegroundPositive=16,185,129
+ ForegroundVisited=124,58,237
+ 
+ [General]
+ ColorScheme=Lumus
+ Name=Lumus
+ opaque=true
+ 
+ [KDE]
+ contrast=5
+ shadeSortColumn=true
+ 
+ [WM]
+ activeBackground=0,59,92
+ activeForeground=232,235,239
+ inactiveBackground=22,26,29
+ inactiveForeground=168,176,184

@@ -1,0 +1,114 @@
+ #!/bin/bash
+ # Lumus OS - Post-install setup hook
+ # Runs inside chroot during live-build
+ 
+ set -euo pipefail
+ 
+ echo "=== Lumus OS: Running post-install setup ==="
+ 
+ # Enable essential services
+ systemctl enable NetworkManager
+ systemctl enable bluetooth
+ systemctl enable tlp
+ systemctl enable thermald
+ systemctl enable fstrim.timer
+ systemctl enable btrfsmaintenance-refresh.path
+ systemctl enable snapper-timeline.timer
+ systemctl enable snapper-cleanup.timer
+ systemctl enable systemd-oomd
+ systemctl enable systemd-timesyncd
+ systemctl enable systemd-resolved
+ systemctl enable systemd-homed
+ 
+ # Disable unwanted services
+ systemctl disable apt-daily.timer 2>/dev/null || true
+ systemctl disable apt-daily-upgrade.timer 2>/dev/null || true
+ systemctl disable man-db.timer 2>/dev/null || true
+ systemctl disable motd-news.timer 2>/dev/null || true
+ 
+ # Configure Flatpak
+ flatpak remote-add --if-not-exists --system flathub https://flathub.org/repo/flathub.flatpakrepo
+ 
+ # Enable zram-generator
+ systemctl enable systemd-zram-setup@zram0.service
+ 
+ # Enable gamemoded user service
+ systemctl enable --global gamemoded
+ 
+ # Configure firewall
+ ufw enable
+ ufw default deny incoming
+ ufw default allow outgoing
+ ufw allow 27000:27100/udp  # Steam
+ ufw allow 27000:27100/tcp
+ ufw allow 3478/udp  # STUN
+ ufw allow 3478/tcp
+ 
+ # Configure unattended-upgrades (security only)
+ cat > /etc/apt/apt.conf.d/51-lumus-unattended <<'EOF'
+ Unattended-Upgrade::Allowed-Origins {
+     "${distro_id}:${distro_codename}-security";
+ };
+ Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+ Unattended-Upgrade::MinimalSteps "true";
+ Unattended-Upgrade::Remove-Unused-Dependencies "true";
+ Unattended-Upgrade::Automatic-Reboot "false";
+ EOF
+ 
+ dpkg-reconfigure -f noninteractive unattended-upgrades
+ 
+ # Configure snapper for root and home
+ snapper -c root create-config / 2>/dev/null || true
+ snapper -c home create-config /home 2>/dev/null || true
+ 
+ snapper -c root set-config TIMELINE_LIMIT_HOURLY=10 TIMELINE_LIMIT_DAILY=10 TIMELINE_LIMIT_WEEKLY=4 TIMELINE_LIMIT_MONTHLY=4
+ snapper -c home set-config TIMELINE_LIMIT_HOURLY=10 TIMELINE_LIMIT_DAILY=10 TIMELINE_LIMIT_WEEKLY=4 TIMELINE_LIMIT_MONTHLY=4
+ 
+ # Regenerate initramfs
+ update-initramfs -u -k all
+ 
+ # Update bootloader
+ bootctl update
+ 
+ # Create initial snapshots
+ snapper -c root create --description "Post-installation snapshot" --type single 2>/dev/null || true
+ snapper -c home create --description "Post-installation snapshot" --type single 2>/dev/null || true
+ 
+ # Set hostname
+ hostnamectl set-hostname lumus
+ 
+ # Configure sudo for wheel group
+ echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/99-wheel
+ chmod 440 /etc/sudoers.d/99-wheel
+ 
+ # Enable AppArmor
+ systemctl enable apparmor
+ 
+ # Set up Lumus theme as default
+ mkdir -p /etc/skel/.config
+ cat > /etc/skel/.config/kdeglobals <<'EOF'
+ [General]
+ ColorScheme=Lumus
+ 
+ [KDE]
+ SingleClick=false
+ 
+ [KFileDialog Settings]
+ BreezeStyle=true
+ EOF
+ 
+ # Set SDDM theme
+ mkdir -p /etc/sddm.conf.d
+ cat > /etc/sddm.conf.d/lumus.conf <<'EOF'
+ [Theme]
+ Current=Lumus
+ 
+ [General]
+ InputMethod=
+ Numlock=on
+ EOF
+ 
+ # Set Plymouth theme
+ plymouth-set-default-theme lumus -R 2>/dev/null || true
+ 
+ echo "=== Lumus OS: Post-install setup complete ==="

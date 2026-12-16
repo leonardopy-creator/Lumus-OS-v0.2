@@ -1,0 +1,16 @@
+ <project name="Lumus:OS">
+   <title>Lumus OS</title>
+   <description>Lumus OS custom packages for Debian 13 (Trixie)</description>
+   <person userid="lumus-os" role="maintainer"/>
+   <build>
+     <disable repository="Debian_13"/>
+     <enable repository="Debian_13"/>
+   </build>
+   <publish>
+     <enable repository="Debian_13"/>
+   </publish>
+   <repository name="Debian_13">
+     <path project="Debian:13" repository="standard"/>
+     <arch>amd64</arch>
+   </repository>
+ </project>

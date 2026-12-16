@@ -1,0 +1,86 @@
+ {
+   "name": "Lumus",
+   "version": "1.0.0",
+   "description": "Lumus OS official color palette",
+   "colors": {
+     "cobalt": {
+       "deep": "#003B5C",
+       "mid": "#005A8D",
+       "light": "#007BB5"
+     },
+     "obsidian": {
+       "base": "#0D0F11",
+       "elevated": "#161A1D",
+       "border": "#1F262B"
+     },
+     "soft-white": {
+       "primary": "#E8EBEF",
+       "muted": "#A8B0B8",
+       "subtle": "#6B7680"
+     }
+   },
+   "semantic": {
+     "primary": "cobalt.deep",
+     "primary-hover": "cobalt.mid",
+     "primary-subtle": "cobalt.light",
+     "background": "obsidian.base",
+     "surface": "obsidian.elevated",
+     "border": "obsidian.border",
+     "text-primary": "soft-white.primary",
+     "text-secondary": "soft-white.muted",
+     "text-disabled": "soft-white.subtle",
+     "focus-ring": "cobalt.deep",
+     "selection": "cobalt.mid",
+     "success": "#10B981",
+     "warning": "#F59E0B",
+     "error": "#EF4444"
+   },
+   "gradients": {
+     "subtle": "linear-gradient(135deg, var(--obsidian-base) 0%, var(--obsidian-elevated) 100%)",
+     "accent": "linear-gradient(135deg, var(--cobalt-deep) 0%, var(--cobalt-mid) 100%)"
+   },
+   "spacing": {
+     "xs": "4px",
+     "sm": "8px",
+     "md": "16px",
+     "lg": "24px",
+     "xl": "32px",
+     "2xl": "48px"
+   },
+   "radius": {
+     "sm": "4px",
+     "md": "8px",
+     "lg": "12px",
+     "xl": "16px",
+     "full": "9999px"
+   },
+   "shadows": {
+     "sm": "0 1px 2px rgba(0,0,0,0.3)",
+     "md": "0 4px 6px rgba(0,0,0,0.4)",
+     "lg": "0 10px 15px rgba(0,0,0,0.5)",
+     "xl": "0 20px 25px rgba(0,0,0,0.6)"
+   },
+   "typography": {
+     "font-family-ui": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+     "font-family-mono": "'JetBrains Mono', 'Fira Code', monospace",
+     "font-weight-normal": "400",
+     "font-weight-medium": "500",
+     "font-weight-semibold": "600",
+     "font-weight-bold": "700",
+     "line-height-tight": "1.25",
+     "line-height-normal": "1.5",
+     "line-height-relaxed": "1.75"
+   },
+   "transitions": {
+     "fast": "150ms cubic-bezier(0.2, 0, 0, 1)",
+     "normal": "200ms cubic-bezier(0.2, 0, 0, 1)",
+     "slow": "300ms cubic-bezier(0.2, 0, 0, 1)"
+   },
+   "breakpoints": {
+     "sm": "640px",
+     "md": "768px",
+     "lg": "1024px",
+     "xl": "1280px",
+     "2xl": "1536px"
+   }
+ }

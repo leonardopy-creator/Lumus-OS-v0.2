@@ -1,0 +1,15 @@
+ [Desktop Entry]
+ Type=Application
+ Name=Lumus Settings
+ GenericName=System Settings
+ Comment=Configure Lumus OS system settings
+ Exec=lumus-settings %u
+ Icon=org.lumus.settings
+ Terminal=false
+ Categories=Settings;System;X-KDE-SystemSettings;
+ StartupNotify=true
+ StartupWMClass=lumus-settings
+ DBusActivatable=true
+ X-KDE-StartupNotify=true
+ X-KDE-RunAsRoot=false
+ Keywords=system;settings;gaming;drivers;kernel;snapshots;updates;

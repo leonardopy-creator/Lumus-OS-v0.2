@@ -1,0 +1,71 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <policyconfig>
+   <action id="org.lumus.settings.install-packages">
+     <description>Install system packages</description>
+     <message>Authentication is required to install system packages</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt</annotate>
+     <annotate key="org.freedesktop.policykit.exec.argv1">install</annotate>
+   </action>
+ 
+   <action id="org.lumus.settings.remove-packages">
+     <description>Remove system packages</description>
+     <message>Authentication is required to remove system packages</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt</annotate>
+     <annotate key="org.freedesktop.policykit.exec.argv1">remove</annotate>
+   </action>
+ 
+   <action id="org.lumus.settings.manage-services">
+     <description>Manage system services</description>
+     <message>Authentication is required to manage system services</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/systemctl</annotate>
+   </action>
+ 
+   <action id="org.lumus.settings.apply-sysctl">
+     <description>Apply sysctl parameters</description>
+     <message>Authentication is required to modify kernel parameters</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/sbin/sysctl</annotate>
+   </action>
+ 
+   <action id="org.lumus.settings.manage-snapshots">
+     <description>Manage btrfs snapshots</description>
+     <message>Authentication is required to manage btrfs snapshots</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/snapper</annotate>
+   </action>
+ 
+   <action id="org.lumus.settings.manage-kernel">
+     <description>Manage kernel packages</description>
+     <message>Authentication is required to install or remove kernels</message>
+     <defaults>
+       <allow_any>no</allow_any>
+       <allow_inactive>no</allow_inactive>
+       <allow_active>auth_admin_keep</allow_active>
+     </defaults>
+     <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt</annotate>
+     <annotate key="org.freedesktop.policykit.exec.argv1">install</annotate>
+   </action>
+ </policyconfig>

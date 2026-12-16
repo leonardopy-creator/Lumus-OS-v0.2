@@ -1,0 +1,1 @@
+ quiet splash systemd.show_status=0 rd.udev.log_level=3 nvme_load=YES zswap.enabled=1 zswap.compressor=zstd zswap.zpool=z3fold transparent_hugepage=madvise mitigations=off amd_pstate=active

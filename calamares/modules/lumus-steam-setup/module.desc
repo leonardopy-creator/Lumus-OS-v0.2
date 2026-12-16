@@ -1,0 +1,20 @@
+ ---
+ name: "lumus-steam-setup"
+ version: "1.0"
+ description: "Installs and configures Steam, Proton-GE, Heroic, Lutris, Bottles"
+ requires:
+   - "root"
+   - "network"
+ 
+ settings:
+   installFlatpak: true
+   installProtonGE: true
+   installHeroic: true
+   installLutris: true
+   installBottles: true
+ 
+ ui:
+   showModule: true
+   title: "Gaming Setup"
+   description: "Install Steam, Proton-GE, Heroic Games Launcher, Lutris, and Bottles"
+   icon: "steam"

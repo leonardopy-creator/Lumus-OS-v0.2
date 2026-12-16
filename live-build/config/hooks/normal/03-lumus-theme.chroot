@@ -1,0 +1,129 @@
+ #!/bin/bash
+ # Lumus OS - Theme application hook
+ # Applies Lumus theme system-wide
+ 
+ set -euo pipefail
+ 
+ echo "=== Lumus OS: Applying Lumus theme ==="
+ 
+ # Install Plasma theme
+ mkdir -p /usr/share/plasma/look-and-feel
+ # Theme files would be copied here by package
+ # For now, create symlinks to package-installed themes
+ 
+ # Set global KDE defaults
+ mkdir -p /etc/xdg
+ cat > /etc/xdg/kdeglobals <<'EOF'
+ [General]
+ ColorScheme=Lumus
+ Font=Noto Sans,10,-1,5,50,0,0,0,0,0
+ fixed=Noto Sans Mono,10,-1,5,50,0,0,0,0,0
+ menuFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+ smallFont=Noto Sans,9,-1,5,50,0,0,0,0,0
+ toolBarFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+ 
+ [KDE]
+ SingleClick=false
+ ShowDeleteCommand=true
+ 
+ [KFileDialog Settings]
+ BreezeStyle=true
+ 
+ [Icons]
+ Theme=Breeze
+ 
+ [Cursors]
+ Theme=Lumus
+ 
+ [KWin]
+ BorderlessMaximizedWindows=true
+ ElectricBorderMaximize=true
+ ElectricBorderTiling=true
+ 
+ [Compositing]
+ Backend=OpenGL
+ OpenGLIsUnsafe=false
+ 
+ [Qt]
+ style=Breeze
+ EOF
+ 
+ # GTK theme (for Flatpak apps)
+ mkdir -p /etc/gtk-3.0
+ cat > /etc/gtk-3.0/settings.ini <<'EOF'
+ [Settings]
+ gtk-application-prefer-dark-theme=true
+ gtk-theme-name=Lumus
+ gtk-icon-theme-name=Breeze
+ gtk-cursor-theme-name=Lumus
+ gtk-cursor-theme-size=24
+ gtk-font-name=Noto Sans 10
+ gtk-xft-antialias=1
+ gtk-xft-hinting=1
+ gtk-xft-hintstyle=hintslight
+ gtk-xft-rgba=rgb
+ EOF
+ 
+ mkdir -p /etc/gtk-4.0
+ cat > /etc/gtk-4.0/settings.ini <<'EOF'
+ [Settings]
+ gtk-application-prefer-dark-theme=true
+ gtk-theme-name=Lumus
+ gtk-icon-theme-name=Breeze
+ gtk-cursor-theme-name=Lumus
+ gtk-cursor-theme-size=24
+ gtk-font-name=Noto Sans 10
+ EOF
+ 
+ # Qt theme
+ mkdir -p /etc/xdg/qt6ct
+ cat > /etc/xdg/qt6ct/qt6ct.conf <<'EOF'
+ [Appearance]
+ style=Breeze
+ color_scheme_path=/usr/share/color-schemes/Lumus.colors
+ icon_theme=Breeze
+ font="Noto Sans,10,-1,5,50,0,0,0,0,0"
+ 
+ [Fonts]
+ fixed="Noto Sans Mono,10,-1,5,50,0,0,0,0,0"
+ 
+ [Interface]
+ activate_item_on_single_click=0
+ dialog_buttons_have_icons=1
+ show_shortcuts_in_context_menus=1
+ 
+ [Window]
+ animate=1
+ EOF
+ 
+ # Set environment variables for theme
+ cat > /etc/profile.d/lumus-theme.sh <<'EOF'
+ # Lumus OS Theme Environment
+ export QT_QPA_PLATFORMTHEME=qt6ct
+ export QT_STYLE_OVERRIDE=Breeze
+ export GTK_THEME=Lumus
+ export ICON_THEME=Breeze
+ export CURSOR_THEME=Lumus
+ export XCURSOR_THEME=Lumus
+ export XCURSOR_SIZE=24
+ EOF
+ chmod +x /etc/profile.d/lumus-theme.sh
+ 
+ # For systemd user sessions
+ mkdir -p /etc/environment.d
+ cat > /etc/environment.d/99-lumus-theme.conf <<'EOF'
+ QT_QPA_PLATFORMTHEME=qt6ct
+ QT_STYLE_OVERRIDE=Breeze
+ GTK_THEME=Lumus
+ ICON_THEME=Breeze
+ CURSOR_THEME=Lumus
+ XCURSOR_THEME=Lumus
+ XCURSOR_SIZE=24
+ EOF
+ 
+ # SDDM theme already configured in 01-lumus-setup.chroot
+ 
+ # Plymouth theme
+ plymouth-set-default-theme lumus -R 2>/dev/null || true
+ 
+ echo "=== Lumus OS: Theme applied ==="

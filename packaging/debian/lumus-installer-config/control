@@ -1,0 +1,24 @@
+ Source: lumus-installer-config
+ Section: admin
+ Priority: optional
+ Maintainer: Lumus OS Team <team@lumus-os.org>
+ Build-Depends: debhelper-compat (= 13), calamares (>= 3.3)
+ Standards-Version: 4.7.0
+ Homepage: https://github.com/lumus-os/lumus-os
+ Vcs-Git: https://github.com/lumus-os/lumus-os.git
+ Vcs-Browser: https://github.com/lumus-os/lumus-os
+ 
+ Package: lumus-installer-config
+ Architecture: all
+ Depends: ${misc:Depends}, calamares (>= 3.3), calamares-settings-debian
+ Recommends: lumus-theme, lumus-settings, task-lumus-desktop
+ Description: Lumus OS Installer Configuration
+  Calamares installer configuration for Lumus OS including:
+  - Lumus branding (logo, banner, sidebar, slideshow)
+  - Custom partitioning module (btrfs subvolumes, zstd compression)
+  - GPU driver detection and installation module
+  - Steam/gaming setup module
+  - Post-install configuration module
+  - Breeze-based Lumus theme for installer
+  .
+  Provides a polished, gaming-focused installation experience.

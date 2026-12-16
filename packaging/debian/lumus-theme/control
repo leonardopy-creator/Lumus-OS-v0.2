@@ -1,0 +1,26 @@
+ Source: lumus-theme
+ Section: x11
+ Priority: optional
+ Maintainer: Lumus OS Team <team@lumus-os.org>
+ Build-Depends: debhelper-compat (= 13)
+ Standards-Version: 4.7.0
+ Homepage: https://github.com/lumus-os/lumus-os
+ Vcs-Git: https://github.com/lumus-os/lumus-os.git
+ Vcs-Browser: https://github.com/lumus-os/lumus-os
+ 
+ Package: lumus-theme
+ Architecture: all
+ Depends: ${misc:Depends}, breeze, breeze-gtk-theme, breeze-icon-theme, sddm, plymouth-theme-lumus
+ Recommends: lumus-settings
+ Description: Lumus OS Theme
+  Complete visual theme for Lumus OS including:
+  - Plasma 6 color scheme (Lumus.colors)
+  - Plasma look-and-feel (Lumus)
+  - SDDM login theme (Lumus)
+  - Plymouth boot splash (Lumus)
+  - GRUB theme (Lumus)
+  - Cursor theme (Lumus)
+  - Wallpapers and assets
+  .
+  Colors: Deep Cobalt (#003B5C) on Obsidian (#0D0F11) with Soft White (#E8EBEF) text.
+  Professional, minimalist, gaming-focused aesthetic.

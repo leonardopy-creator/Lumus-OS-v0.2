@@ -1,0 +1,55 @@
+ name: Build Lumus Kernel
+ 
+ on:
+   push:
+     paths:
+       - 'kernel/**'
+     branches: [main]
+   pull_request:
+     paths:
+       - 'kernel/**'
+     branches: [main]
+   workflow_dispatch:
+     inputs:
+       kernel_version:
+         description: 'Kernel version to build'
+         required: false
+         default: '6.11'
+ 
+ jobs:
+   build:
+     runs-on: ubuntu-latest
+     permissions:
+       contents: read
+       packages: write
+       id-token: write
+     
+     steps:
+     - name: Checkout repository
+       uses: actions/checkout@v4
+       
+     - name: Set up Docker Buildx
+       uses: docker/setup-buildx-action@v3
+       
+     - name: Build kernel in Debian container
+       run: |
+         docker run --rm -v ${{ github.workspace }}:/workspace -w /workspace/kernel \
+           debian:trixie-slim bash -c "
+             apt update && apt install -y build-essential libncurses-dev bison flex libssl-dev libelf-dev bc dwarves zstd pahole cpio rsync git debhelper devscripts lintian equivs
+             ./build.sh
+           "
+       
+     - name: Upload kernel packages
+       uses: actions/upload-artifact@v4
+       with:
+         name: kernel-packages
+         path: kernel/output/*.deb
+         retention-days: 30
+         
+     - name: Publish to GitHub Packages (on tag)
+       if: startsWith(github.ref, 'refs/tags/v')
+       run: |
+         # Configure apt repository
+         # This would push to GitHub Packages or OBS
+         echo "Publishing kernel packages..."
+         # Implementation depends on repository hosting choice

@@ -1,0 +1,13 @@
+ <package name="lumus-kernel" project="Lumus:OS">
+   <title>Lumus OS Custom Kernel</title>
+   <description>Gaming-optimized kernel for Lumus OS</description>
+   <keyword>kernel</keyword>
+   <keyword>gaming</keyword>
+   <person userid="lumus-os" role="maintainer"/>
+   <build>
+     <enable repository="Debian_13"/>
+   </build>
+   <publish>
+     <enable repository="Debian_13"/>
+   </publish>
+ </package>

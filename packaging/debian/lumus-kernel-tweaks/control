@@ -1,0 +1,25 @@
+ Source: lumus-kernel-tweaks
+ Section: kernel
+ Priority: optional
+ Maintainer: Lumus OS Team <team@lumus-os.org>
+ Build-Depends: debhelper-compat (= 13)
+ Standards-Version: 4.7.0
+ Homepage: https://github.com/lumus-os/lumus-os
+ Vcs-Git: https://github.com/lumus-os/lumus-os.git
+ Vcs-Browser: https://github.com/lumus-os/lumus-os
+ 
+ Package: lumus-kernel-tweaks
+ Architecture: all
+ Depends: ${misc:Depends}, linux-base, initramfs-tools, sysctl, udev
+ Recommends: linux-image-amd64, zram-tools, gamemode, irqbalance
+ Description: Lumus OS Kernel Tuning
+  Systemd drop-ins, sysctl parameters, modprobe options, and udev rules
+  for gaming-optimized kernel behavior:
+  - sysctl.d/99-lumus-gaming.conf (VM, network, scheduler, CPU, I/O)
+  - modprobe.d/lumus-gpu.conf (AMD, Intel, NVIDIA module options)
+  - udev.rules.d/99-lumus-io.rules (I/O schedulers, device permissions)
+  - systemd/zram-generator.conf (ZRAM configuration)
+  - gamemode.ini (GameMode daemon configuration)
+  .
+  Applied automatically on boot via systemd-sysctl, systemd-modules-load,
+  systemd-udevd, and systemd-tmpfiles.

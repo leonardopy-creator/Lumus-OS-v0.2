@@ -1,0 +1,16 @@
+ ---
+ name: "lumus-post-install"
+ version: "1.0"
+ description: "Final system configuration after installation"
+ requires:
+   - "root"
+   - "network"
+ 
+ settings:
+   runScripts: true
+ 
+ ui:
+   showModule: false
+   title: "Final Configuration"
+   description: "Apply final system settings and optimizations"
+   icon: "preferences-system"

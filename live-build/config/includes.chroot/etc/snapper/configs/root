@@ -1,0 +1,38 @@
+ # Lumus OS - Snapper Configuration for Btrfs Root
+ # Manages automatic snapshots and cleanup
+ 
+ SUBVOLUME="/"
+ FSTYPE="btrfs"
+ QGROUP="1/0"
+ 
+ # Number cleanup
+ NUMBER_CLEANUP="yes"
+ NUMBER_MIN_AGE="1800"
+ NUMBER_LIMIT="50"
+ NUMBER_LIMIT_IMPORTANT="10"
+ 
+ # Timeline cleanup
+ TIMELINE_CLEANUP="yes"
+ TIMELINE_MIN_AGE="1800"
+ TIMELINE_LIMIT_HOURLY="10"
+ TIMELINE_LIMIT_DAILY="10"
+ TIMELINE_LIMIT_WEEKLY="4"
+ TIMELINE_LIMIT_MONTHLY="4"
+ TIMELINE_LIMIT_YEARLY="2"
+ 
+ # Empty pre-post cleanup
+ EMPTY_PRE_POST_CLEANUP="yes"
+ EMPTY_PRE_POST_MIN_AGE="1800"
+ 
+ # Users/groups allowed to access
+ ALLOW_USERS=""
+ ALLOW_GROUPS="wheel"
+ 
+ # Sync after snapshot
+ SYNC_ACL="no"
+ 
+ # Background comparison (for timeline)
+ BACKGROUND_COMPARISON="yes"
+ 
+ # D-Bus
+ DBUS_SERVICE="yes"

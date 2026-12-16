@@ -1,0 +1,292 @@
+ # Lumus OS - Desktop packages
+ # Base system
+ systemd
+ systemd-sysv
+ dbus
+ policykit-1
+ udev
+ 
+ # Boot & Kernel
+ linux-image-amd64
+ linux-headers-amd64
+ linux-firmware
+ initramfs-tools
+ dracut
+ 
+ # Bootloader (systemd-boot)
+ systemd-boot
+ efibootmgr
+ shim-signed
+ grub-efi-amd64-signed
+ 
+ # Filesystem tools
+ btrfs-progs
+ dosfstools
+ e2fsprogs
+ f2fs-tools
+ xfsprogs
+ zstd
+ snapper
+ btrfsmaintenance
+ 
+ # Network
+ network-manager
+ network-manager-gnome
+ modemmanager
+ bluez
+ bluez-tools
+ bluedevil
+ iwd
+ wireless-tools
+ wpasupplicant
+ 
+ # Audio (PipeWire)
+ pipewire
+ pipewire-pulse
+ pipewire-alsa
+ pipewire-jack
+ wireplumber
+ libspa-0.2-bluetooth
+ libspa-0.2-jack
+ pavucontrol
+ 
+ # Graphics stack
+ mesa-vulkan-drivers
+ mesa-opencl-icd
+ libvulkan1
+ vulkan-tools
+ vulkan-validationlayers
+ vulkan-validationlayers-dev
+ libgl1-mesa-dri
+ libglx-mesa0
+ mesa-va-drivers
+ mesa-vdpau-drivers
+ 
+ # Intel/AMD GPU compute
+ intel-media-va-driver
+ intel-gpu-tools
+ amdgpu-firmware
+ 
+ # NVIDIA (will be installed via DKMS on target)
+ nvidia-detect
+ 
+ # X11 compatibility
+ xwayland
+ xserver-xorg-legacy
+ xserver-xephyr
+ 
+ # KDE Plasma 6 (Wayland)
+ plasma-desktop
+ plasma-workspace
+ plasma-pa
+ plasma-nm
+ plasma-browser-integration
+ plasma-thunderbolt
+ plasma-firewall
+ plasma-systemmonitor
+ plasma-disks
+ plasma-welcome
+ kde-cli-tools
+ kwin
+ kwin-x11
+ kwin-wayland
+ kscreen
+ ksystemstats
+ powerdevil
+ kinfocenter
+ kcm-utils
+ systemsettings
+ dolphin
+ konsole
+ kate
+ kwrite
+ gwenview
+ spectacle
+ okular
+ ark
+ kcalc
+ kfind
+ kdf
+ kdialog
+ ksshaskpass
+ kgpg
+ kleopatra
+ kcolorchooser
+ kruler
+ kompare
+ ktimer
+ ktouch
+ kcharselect
+ kfontview
+ kget
+ ktorrent
+ kontact
+ kmail
+ korganizer
+ kaddressbook
+ akregator
+ knotes
+ kalarm
+ kdepim-runtime
+ kdeconnect
+ kdeplasma-addons
+ qml-module-org-kde-kcm
+ qml-module-org-kde-kconfig
+ qml-module-org-kde-kcoreaddons
+ qml-module-org-kde-kio
+ qml-module-org-kde-kirigami2
+ qml-module-org-kde-kquickcontrols
+ qml-module-org-kde-kquickcontrolsaddons
+ qml-module-org-kde-kwindowsystem
+ qml-module-org-kde-solid
+ qml-module-qtquick-controls2
+ qml-module-qtquick-layouts
+ qml-module-qtquick-dialogs
+ qml-module-qtquick-templates2
+ qml-module-qt-labs-folderlistmodel
+ qml-module-qt-labs-settings
+ qml-module-qt-labs-platform
+ qml-module-qtqml-workerscript
+ qt6-base-dev
+ qt6-tools-dev
+ qt6-declarative-dev
+ kirigami-addons-dev
+ 
+ # Display manager
+ sddm
+ sddm-kcm
+ 
+ # Fonts
+ fonts-inter
+ fonts-jetbrains-mono
+ fonts-noto-core
+ fonts-noto-color-emoji
+ fonts-dejavu-core
+ fonts-liberation2
+ fontconfig
+ 
+ # Theme & Icons
+ breeze
+ breeze-gtk-theme
+ breeze-icon-theme
+ oxygen-icon-theme
+ papirus-icon-theme
+ 
+ # Utilities
+ firefox-esr
+ flatpak
+ flatpak-xdg-utils
+ xdg-desktop-portal
+ xdg-desktop-portal-kde
+ xdg-desktop-portal-gtk
+ xdg-user-dirs
+ xdg-utils
+ 
+ # Archive tools
+ ark
+ unzip
+ zip
+ p7zip-full
+ rar
+ unrar
+ tar
+ gzip
+ bzip2
+ xz-utils
+ zstd
+ 
+ # System tools
+ htop
+ btop
+ iotop
+ iftop
+ nethogs
+ ncdu
+ tree
+ jq
+ curl
+ wget
+ rsync
+ vim
+ nano
+ micro
+ bat
+ fd-find
+ ripgrep
+ fzf
+ eza
+ zoxide
+ starship
+ 
+ # Hardware detection
+ pciutils
+ usbutils
+ lshw
+ dmidecode
+ hwdata
+ inxi
+ 
+ # Power management
+ tlp
+ tlp-rdw
+ powertop
+ thermald
+ 
+ # Printing
+ cups
+ cups-browsed
+ system-config-printer
+ 
+ # Scanner
+ simple-scan
+ sane-utils
+ 
+ # Bluetooth
+ bluedevil
+ bluez-obexd
+ 
+ # Firewall
+ ufw
+ gufw
+ 
+ # Backup
+ timeshift
+ deja-dup
+ 
+ # Accessibility
+ orca
+ kmousetool
+ kmag
+ 
+ # Documentation
+ kde-help-center
+ 
+ # Localization (pt-PT, pt-BR, en)
+ language-pack-pt
+ language-pack-pt-base
+ language-pack-en
+ language-pack-en-base
+ language-pack-gnome-pt
+ language-pack-gnome-en
+ kde-l10n-pt
+ kde-l10n-ptbr
+ kde-l10n-engb
+ 
+ # Firmware
+ firmware-linux
+ firmware-linux-free
+ firmware-linux-nonfree
+ firmware-amd-graphics
+ firmware-misc-nonfree
+ firmware-intel-sound
+ firmware-realtek
+ firmware-atheros
+ firmware-brcm80211
+ firmware-iwlwifi
+ 
+ # Secure Boot
+ shim-signed
+ grub-efi-amd64-signed
+ mokutil
+ sbsigntool
+ efitools

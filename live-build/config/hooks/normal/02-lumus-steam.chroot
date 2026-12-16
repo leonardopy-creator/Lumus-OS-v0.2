@@ -1,0 +1,104 @@
+ #!/bin/bash
+ # Lumus OS - Steam & Gaming setup hook
+ # Runs inside chroot during live-build
+ 
+ set -euo pipefail
+ 
+ echo "=== Lumus OS: Setting up Steam and gaming environment ==="
+ 
+ # Ensure Flatpak is available
+ if ! command -v flatpak &> /dev/null; then
+     apt update && apt install -y flatpak flatpak-xdg-utils
+ fi
+ 
+ # Add Flathub
+ flatpak remote-add --if-not-exists --system flathub https://flathub.org/repo/flathub.flatpakrepo
+ 
+ # Pre-install Steam (Flatpak) - this downloads but doesn't fully install for all users
+ # We'll use flatpak install --system for system-wide install
+ flatpak install -y --noninteractive --system flathub com.valvesoftware.Steam 2>/dev/null || true
+ 
+ # Pre-install Proton-GE
+ flatpak install -y --noninteractive --system flathub com.valvesoftware.SteamCompatibilityTool.ProtonGE 2>/dev/null || true
+ 
+ # Pre-install Heroic Games Launcher
+ flatpak install -y --noninteractive --system flathub com.heroicgameslauncher.hgl 2>/dev/null || true
+ 
+ # Pre-install Bottles
+ flatpak install -y --noninteractive --system flathub com.usebottles.bottles 2>/dev/null || true
+ 
+ # Install Lutris (native package)
+ apt install -y lutris 2>/dev/null || true
+ 
+ # Configure Flatpak permissions for gaming
+ flatpak override --filesystem=/run/udev:ro --system com.valvesoftware.Steam 2>/dev/null || true
+ flatpak override --filesystem=host --system com.usebottles.bottles 2>/dev/null || true
+ flatpak override --filesystem=host --system com.heroicgameslauncher.hgl 2>/dev/null || true
+ 
+ # Create desktop directory for skel
+ mkdir -p /etc/skel/Desktop
+ mkdir -p /etc/skel/.local/share/applications
+ 
+ # Create Steam desktop shortcut (will be created by Flatpak anyway)
+ # But we can add a custom one with gaming env vars
+ cat > /etc/skel/.local/share/applications/lumus-steam.desktop <<'EOF'
+ [Desktop Entry]
+ Name=Steam (Lumus Gaming)
+ Comment=Play games with optimized environment
+ Exec=env MANGOHUD=1 ENABLE_VKBASALT=1 flatpak run com.valvesoftware.Steam
+ Icon=com.valvesoftware.Steam
+ Terminal=false
+ Type=Application
+ Categories=Game;
+ StartupNotify=true
+ StartupWMClass=steam
+ EOF
+ 
+ # Create Heroic shortcut
+ cat > /etc/skel/.local/share/applications/lumus-heroic.desktop <<'EOF'
+ [Desktop Entry]
+ Name=Heroic Games Launcher (Lumus)
+ Comment=Manage Epic Games, GOG, and Amazon Prime games
+ Exec=flatpak run com.heroicgameslauncher.hgl
+ Icon=com.heroicgameslauncher.hgl
+ Terminal=false
+ Type=Application
+ Categories=Game;
+ StartupNotify=true
+ EOF
+ 
+ # Create Lutris shortcut
+ cat > /etc/skel/.local/share/applications/lumus-lutris.desktop <<'EOF'
+ [Desktop Entry]
+ Name=Lutris (Lumus)
+ Comment=Game manager for Linux
+ Exec=lutris
+ Icon=lutris
+ Terminal=false
+ Type=Application
+ Categories=Game;
+ StartupNotify=true
+ EOF
+ 
+ # Create Bottles shortcut
+ cat > /etc/skel/.local/share/applications/lumus-bottles.desktop <<'EOF'
+ [Desktop Entry]
+ Name=Bottles (Lumus)
+ Comment=Run Windows apps with Wine
+ Exec=flatpak run com.usebottles.bottles
+ Icon=com.usebottles.bottles
+ Terminal=false
+ Type=Application
+ Categories=Game;Emulator;
+ StartupNotify=true
+ EOF
+ 
+ # Set executable permissions
+ chmod +x /etc/skel/.local/share/applications/*.desktop 2>/dev/null || true
+ 
+ # Add gamemode group to default user groups
+ if ! getent group gamemode > /dev/null; then
+     groupadd -r gamemode 2>/dev/null || true
+ fi
+ 
+ echo "=== Lumus OS: Steam and gaming setup complete ==="

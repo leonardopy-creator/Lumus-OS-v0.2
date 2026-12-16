@@ -1,0 +1,4 @@
+ [D-BUS Service]
+ Name=org.lumus.settings
+ Exec=/usr/bin/lumus-settings
+ SystemdService=lumus-settings.service

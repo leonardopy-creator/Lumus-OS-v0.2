@@ -1,0 +1,57 @@
+ ---
+ componentName: "branding"
+ version: "1.0"
+ name: "Lumus OS"
+ version: "1.0 (lumen)"
+ shortVersion: "1.0"
+ description: "Lumus OS Installer"
+ copyright: "2026 Lumus OS Contributors"
+ license: "GPL-3.0-or-later"
+ 
+ # Images
+ images:
+   - "lumus-welcome.png"
+   - "lumus-banner.png"
+   - "lumus-sidebar.png"
+   - "lumus-icon.svg"
+   - "lumus-watermark.png"
+ 
+ # Slideshow
+ slideshow:
+   - "slides/01-welcome.png"
+   - "slides/02-gaming.png"
+   - "slides/03-performance.png"
+   - "slides/04-customize.png"
+   - "slides/05-ready.png"
+ 
+ # Colors (matching Lumus palette)
+ colors:
+   background: "#0D0F11"
+   foreground: "#E8EBEF"
+   primary: "#003B5C"
+   primaryHover: "#005A8D"
+   secondary: "#161A1D"
+   border: "#1F262B"
+   textPrimary: "#E8EBEF"
+   textSecondary: "#A8B0B8"
+   textMuted: "#6B7680"
+   success: "#10B981"
+   warning: "#F59E0B"
+   error: "#EF4444"
+ 
+ # Fonts
+ fonts:
+   family: "Inter Variable"
+   heading: "Inter SemiBold"
+   body: "Inter Regular"
+   mono: "JetBrains Mono"
+ 
+ # Window
+ window:
+   width: 900
+   height: 650
+   fixedSize: true
+   showIcon: true
+ 
+ # Stylesheet (QSS)
+ stylesheet: "branding.qss"

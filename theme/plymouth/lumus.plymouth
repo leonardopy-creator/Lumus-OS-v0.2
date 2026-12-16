@@ -1,0 +1,16 @@
+ [Plymouth Theme]
+ Name=Lumus
+ Description=Lumus OS boot splash - Minimal cobalt slit on obsidian
+ ModuleName=script
+ 
+ [script]
+ ImageDir=/usr/share/plymouth/themes/lumus
+ ScriptFile=/usr/share/plymouth/themes/lumus/lumus.script
+ 
+ [Daemon]
+ Theme=lumus
+ ShowDelay=0
+ 
+ [x11]
+ # X11 renderer (fallback)
+ Driver=framebuffer
