@@ -60,6 +60,7 @@
  prepare_build() {
      log_step "Preparing build environment..."
      cd "$BUILD_DIR"
+     mkdir -p "$OUTPUT_DIR"
      
      # Clean previous build
      if [ -d "chroot" ] || [ -d "binary" ] || [ -f "config" ]; then
@@ -71,10 +72,6 @@
      # Run auto/config
      log_info "Running live-build configuration..."
      ./auto/config
-     
-     # Copy package lists
-     log_info "Copying package lists..."
-     cp -r config/package-lists/* config/package-lists/ 2>/dev/null || true
      
      # Copy includes
      log_info "Copying overlay files..."
@@ -111,6 +108,11 @@
  
  test_iso() {
      log_step "Testing ISO in QEMU (optional)..."
+     if [ -n "${CI:-}" ] || [ ! -t 0 ]; then
+         log_info "Non-interactive environment, skipping VM test"
+         return
+     fi
+
      if command -v qemu-system-x86_64 &> /dev/null; then
          read -p "Test ISO in VM? (y/N) " -n 1 -r
          echo

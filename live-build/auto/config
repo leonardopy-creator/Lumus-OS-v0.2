@@ -39,7 +39,7 @@ LB_CONFIG="lb config noauto \
     --updates true \
     --backports true \
     --chroot-filesystem squashfs \
-    --compression zstd \
+    --compression xz \
     --iso-preparer 'Lumus OS Build System' \
     --verbose"
 
