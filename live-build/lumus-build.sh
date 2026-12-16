@@ -27,7 +27,7 @@
  VERSION="1.0.0"
  CODENAME="lumen"
  DATE_STAMP=$(date +%Y%m%d-%H%M)
- ISO_NAME="lumus-os-${VERSION}-${CODENAME}-${DATE_STamp}-amd64.iso"
+ ISO_NAME="lumus-os-${VERSION}-${CODENAME}-${DATE_STAMP}-amd64.iso"
  
  check_root() {
      if [ "$EUID" -ne 0 ]; then
