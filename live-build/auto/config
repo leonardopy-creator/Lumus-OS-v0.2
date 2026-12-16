@@ -10,7 +10,7 @@ LB_CONFIG="lb config noauto \
     --archive-areas 'main contrib non-free non-free-firmware' \
     --debian-installer live \
     --debian-installer-distribution trixie \
-    --bootloader systemd-boot \
+    --bootloader grub-efi \
     --uefi-secure-boot enable \
     --firmware-binary true \
     --firmware-chroot true \
