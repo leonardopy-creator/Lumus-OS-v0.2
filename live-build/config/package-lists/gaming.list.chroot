@@ -34,7 +34,7 @@ libgbm1:i386
 libpulse0:i386
 libasound2:i386
 libpipewire-0.3-0:i386
-libwireplumber-0.3-0:i386
+# libwireplumber-0.3-0:i386  # not in Trixie with this version
 
 # DXVK / VKD3D dependencies (from Debian repos)
 libdxvk0:i386
@@ -46,7 +46,7 @@ libvkd3d-utils1:i386
 wine64
 wine32:i386
 libwine:i386
-libwine-common
+# libwine-common  # not in Trixie
 fonts-wine
 
 # Game controller support
@@ -61,7 +61,7 @@ libsdl2-ttf-2.0-0:i386
 gamemode
 libgamemode0
 libgamemode0:i386
-gamemoded
+# gamemoded  # not in Trixie
 
 # MangoHud (overlay)
 mangohud
@@ -73,14 +73,14 @@ vkbasalt:i386
 
 # Proton dependencies
 python3
-python3-distutils
+# python3-distutils  # not in Trixie (stdlib in Python 3.11+)
 python3-venv
 python3-pip
 
 # Steam Runtime dependencies
 libcurl4:i386
 libssl3:i386
-libldap-2.5-0:i386
+# libldap-2.5-0:i386  # multiarch name changed in Trixie
 libgssapi-krb5-2:i386
 libkrb5-3:i386
 libk5crypto3:i386
@@ -90,11 +90,12 @@ libkrb5support0:i386
 # Lutris dependencies
 lutris
 python3-yaml
-python3-gobject
+# python3-gobject  # renamed to python3-gi in Trixie
+python3-gi
 python3-dbus
 python3-requests
 python3-packaging
-python3-appdirs
+# python3-appdirs  # not in Trixie
 python3-psutil
 python3-regex
 python3-xdg
@@ -144,8 +145,8 @@ vulkaninfo
 # fossilize-replay (not in Trixie)
 
 # Game porting tools
-dxvk-tools
-vkd3d-tools
+# dxvk-tools (not in Trixie)
+# vkd3d-tools (not in Trixie)
 spirv-tools
 spirv-cross
 glslang-tools

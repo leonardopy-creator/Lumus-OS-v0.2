@@ -4,7 +4,8 @@
 systemd
 systemd-sysv
 dbus
-policykit-1
+# policykit-1  # removed in Trixie, use polkitd
+polkitd
 udev
 
 # Boot & Kernel
@@ -75,7 +76,7 @@ xwayland
 xserver-xorg-legacy
 xserver-xephyr
 
-# KDE Plasma 6 (Wayland)
+# KDE Plasma 6 (Wayland) - Trixie package names
 plasma-desktop
 plasma-workspace
 plasma-pa
@@ -87,13 +88,12 @@ plasma-systemmonitor
 plasma-disks
 plasma-welcome
 kde-cli-tools
-kwin
 kwin-wayland
 kscreen
 ksystemstats
 powerdevil
 kinfocenter
-kcm-utils
+# kcm-utils  # not a separate package in Trixie
 systemsettings
 dolphin
 konsole
@@ -116,7 +116,7 @@ kompare
 ktimer
 ktouch
 kcharselect
-kfontview
+# kfontview  # part of kdeplasma-addons or separate in Trixie
 kget
 ktorrent
 kdeconnect
@@ -137,7 +137,7 @@ qml-module-qtquick-templates2
 qml-module-qt-labs-folderlistmodel
 qml-module-qt-labs-settings
 qml-module-qt-labs-platform
-qml-module-qtqml-workerscript
+# qml-module-qtqml-workerscript  # not in Trixie
 qt6-base-dev
 qt6-tools-dev
 qt6-declarative-dev
@@ -145,7 +145,7 @@ kirigami-addons-dev
 
 # Display manager
 sddm
-sddm-kcm
+# sddm-kcm  # not in Trixie
 
 # Fonts
 fonts-inter
@@ -250,20 +250,15 @@ kmousetool
 kmag
 
 # Documentation
-kde-help-center
+# kde-help-center  # not in Trixie
 
-# Localization (pt-PT, pt-BR, en) - use language-pack-* instead of kde-l10n-*
-language-pack-pt
-language-pack-pt-base
-language-pack-en
-language-pack-en-base
-language-pack-gnome-pt
-language-pack-gnome-en
-# kde-l10n-pt (not in Trixie)
-# kde-l10n-ptbr (not in Trixie)
-# kde-l10n-engb (not in Trixie)
+# Localization (pt-PT, pt-BR, en) - Debian uses locales, not language-pack-*
+locales
+locale-data
+task-portuguese
+# kde-l10n-* not in Trixie, use plasma-localization packages
 
-# Firmware (linux-firmware already above, these are extras)
+# Firmware
 firmware-linux
 firmware-linux-free
 firmware-linux-nonfree

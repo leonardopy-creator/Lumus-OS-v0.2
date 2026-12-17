@@ -4,17 +4,17 @@
 linux-image-amd64
 linux-headers-amd64
 linux-modules-amd64
-linux-modules-extra-amd64
+# linux-modules-extra-amd64  # not in Trixie
 
 # DKMS for NVIDIA (installed on target via hook)
 dkms
 
-# Kernel tools (generic meta-packages)
-linux-tools-amd64
-linux-tools-common
+# Kernel tools (generic meta-packages) - limited in Trixie
+# linux-tools-amd64  # not in Trixie
+# linux-tools-common  # not in Trixie
 linux-perf
-linux-cloud-tools-amd64
-linux-cloud-tools-common
+# linux-cloud-tools-amd64  # not in Trixie
+# linux-cloud-tools-common  # not in Trixie
 
 # CPU microcode
 amd64-microcode
