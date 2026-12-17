@@ -4,32 +4,8 @@
 systemd
 systemd-sysv
 dbus
-# policykit-1  # removed in Trixie, use polkitd
 polkitd
 udev
-
-# Boot & Kernel
-linux-image-amd64
-linux-headers-amd64
-linux-firmware
-initramfs-tools
-dracut
-
-# Bootloader (grub-efi for live, systemd-boot on install)
-grub-efi-amd64
-grub-efi-amd64-signed
-shim-signed
-efibootmgr
-
-# Filesystem tools
-btrfs-progs
-dosfstools
-e2fsprogs
-f2fs-tools
-xfsprogs
-zstd
-snapper
-btrfsmaintenance
 
 # Network
 network-manager
@@ -93,14 +69,12 @@ kscreen
 ksystemstats
 powerdevil
 kinfocenter
-# kcm-utils  # not a separate package in Trixie
 systemsettings
 dolphin
 konsole
 kate
 kwrite
 gwenview
-spectacle
 okular
 ark
 kcalc
@@ -116,11 +90,9 @@ kompare
 ktimer
 ktouch
 kcharselect
-# kfontview  # part of kdeplasma-addons or separate in Trixie
 kget
 ktorrent
 kdeconnect
-kdeplasma-addons
 qml-module-org-kde-kcm
 qml-module-org-kde-kconfig
 qml-module-org-kde-kcoreaddons
@@ -137,7 +109,6 @@ qml-module-qtquick-templates2
 qml-module-qt-labs-folderlistmodel
 qml-module-qt-labs-settings
 qml-module-qt-labs-platform
-# qml-module-qtqml-workerscript  # not in Trixie
 qt6-base-dev
 qt6-tools-dev
 qt6-declarative-dev
@@ -145,7 +116,6 @@ kirigami-addons-dev
 
 # Display manager
 sddm
-# sddm-kcm  # not in Trixie
 
 # Fonts
 fonts-inter
@@ -249,16 +219,12 @@ orca
 kmousetool
 kmag
 
-# Documentation
-# kde-help-center  # not in Trixie
-
-# Localization (pt-PT, pt-BR, en) - Debian uses locales, not language-pack-*
+# Localization (pt-PT, pt-BR, en) - Debian uses locales
 locales
-locale-data
 task-portuguese
-# kde-l10n-* not in Trixie, use plasma-localization packages
+task-english
 
-# Firmware
+# Firmware (extras beyond linux-firmware in kernel.list)
 firmware-linux
 firmware-linux-free
 firmware-linux-nonfree

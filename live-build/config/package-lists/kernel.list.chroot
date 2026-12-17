@@ -4,17 +4,12 @@
 linux-image-amd64
 linux-headers-amd64
 linux-modules-amd64
-# linux-modules-extra-amd64  # not in Trixie
 
 # DKMS for NVIDIA (installed on target via hook)
 dkms
 
-# Kernel tools (generic meta-packages) - limited in Trixie
-# linux-tools-amd64  # not in Trixie
-# linux-tools-common  # not in Trixie
+# Kernel tools
 linux-perf
-# linux-cloud-tools-amd64  # not in Trixie
-# linux-cloud-tools-common  # not in Trixie
 
 # CPU microcode
 amd64-microcode
@@ -27,7 +22,7 @@ initramfs-tools-core
 dracut
 dracut-core
 
-# Bootloader (systemd-boot via grub-efi in live, systemd-boot on install)
+# Bootloader
 systemd-boot
 systemd-boot-efi
 efibootmgr
@@ -53,12 +48,8 @@ firmware-brcm80211
 firmware-iwlwifi
 firmware-sof-signed
 
-# ZRAM / ZSWAP (zram-tools provides zramctl and zram-generator config)
+# ZRAM / ZSWAP
 zram-tools
-
-# sched-ext userspace - built from source or Flatpak
-# scx-rustland
-# scx-lavd
 
 # Kernel tuning sysctls (applied via sysctl.d)
 # See includes.chroot/etc/sysctl.d/99-lumus-gaming.conf

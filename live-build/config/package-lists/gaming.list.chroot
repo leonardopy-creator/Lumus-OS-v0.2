@@ -34,10 +34,8 @@ libgbm1:i386
 libpulse0:i386
 libasound2:i386
 libpipewire-0.3-0:i386
-# libwireplumber-0.3-0:i386  # not in Trixie with this version
 
-# DXVK / VKD3D dependencies (from Debian repos)
-libdxvk0:i386
+# DXVK / VKD3D dependencies (from Debian repos) - libdxvk0 not in Trixie as separate package
 libvkd3d1:i386
 libvkd3d-shader1:i386
 libvkd3d-utils1:i386
@@ -46,7 +44,6 @@ libvkd3d-utils1:i386
 wine64
 wine32:i386
 libwine:i386
-# libwine-common  # not in Trixie
 fonts-wine
 
 # Game controller support
@@ -61,7 +58,6 @@ libsdl2-ttf-2.0-0:i386
 gamemode
 libgamemode0
 libgamemode0:i386
-# gamemoded  # not in Trixie
 
 # MangoHud (overlay)
 mangohud
@@ -73,14 +69,12 @@ vkbasalt:i386
 
 # Proton dependencies
 python3
-# python3-distutils  # not in Trixie (stdlib in Python 3.11+)
 python3-venv
 python3-pip
 
 # Steam Runtime dependencies
 libcurl4:i386
 libssl3:i386
-# libldap-2.5-0:i386  # multiarch name changed in Trixie
 libgssapi-krb5-2:i386
 libkrb5-3:i386
 libk5crypto3:i386
@@ -90,12 +84,10 @@ libkrb5support0:i386
 # Lutris dependencies
 lutris
 python3-yaml
-# python3-gobject  # renamed to python3-gi in Trixie
 python3-gi
 python3-dbus
 python3-requests
 python3-packaging
-# python3-appdirs  # not in Trixie
 python3-psutil
 python3-regex
 python3-xdg
@@ -106,9 +98,6 @@ python3-secretstorage
 retroarch
 retroarch-assets
 libretro-core-info
-
-# Steam Controller support - use udev rules instead
-# steam-devices (not in Trixie)
 
 # Performance tools
 msr-tools
@@ -129,31 +118,23 @@ obs-plugins
 # Mumble (voice chat)
 mumble
 
-# Overclocking / monitoring - only packages in Trixie
-# corectrl (not in Trixie)
-# nvtop (not in Trixie)
-# radeontop (not in Trixie)
+# Monitoring
 intel-gpu-tools
 
 # Benchmarking
 glmark2
-vulkaninfo
-# vkmark (not in Trixie)
 
 # Shader cache - built from source if needed
 # fossilize (not in Trixie)
 # fossilize-replay (not in Trixie)
 
 # Game porting tools
-# dxvk-tools (not in Trixie)
-# vkd3d-tools (not in Trixie)
 spirv-tools
 spirv-cross
 glslang-tools
 
 # Container tools (for game servers)
 podman
-# podman-compose (not in Trixie)
 containers-storage
 slirp4netns
 fuse-overlayfs
@@ -164,7 +145,6 @@ qemu-system-gui
 libvirt-daemon-system
 libvirt-clients
 bridge-utils
-# virt-manager (not in Trixie)
 ovmf
 swtpm
 spice-client-glib-usb-acl-helper
